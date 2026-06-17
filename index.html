@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HNCH 发行工具台 V7.4</title>
+  <meta name="description" content="HNCH 游戏发行工具平台：统一管理隐私政策、APK检测、全渠道素材、商店五图、Icon修剪、Banner裁剪、版本文档等入口。" />
+  <meta name="theme-color" content="#2b6eea" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <style>
+    :root{
+      --ink:#182237;--muted:#667488;--soft:#8793a5;--line:rgba(40,58,90,.13);--blue:#2376ff;
+      --panel:rgba(255,255,255,.88);--panel2:rgba(255,255,255,.64);--shadow:0 30px 82px rgba(18,31,62,.25),0 9px 24px rgba(18,31,62,.12);
+      --r:28px;--item:72px;--gap-x:10px;--gap-y:13px
+    }
+    *{box-sizing:border-box}html,body{min-height:100%}button{font:inherit;cursor:pointer}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(circle at 18% 8%,rgba(255,255,255,.42) 0 12%,transparent 30%),radial-gradient(circle at 82% 100%,rgba(255,214,246,.66) 0,transparent 34%),linear-gradient(135deg,#0d3b8d 0%,#2f6fe4 48%,#8a88f2 73%,#efd0fb 100%);overflow-x:hidden}body:before{content:"";position:fixed;right:-8vw;bottom:-15vh;width:62vw;height:34vh;border-radius:999px 0 0 0;background:linear-gradient(135deg,rgba(255,255,255,.31),transparent);transform:rotate(-12deg);pointer-events:none}.page{position:relative;min-height:100vh;padding:22px;display:flex;align-items:center;justify-content:center}.shell{width:min(1160px,100%);min-height:620px;border-radius:var(--r);background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(244,248,255,.78));border:1px solid rgba(255,255,255,.76);box-shadow:var(--shadow);backdrop-filter:blur(12px) saturate(1.03);overflow:hidden}.inner{padding:17px 22px 12px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-bottom:12px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:13px;min-width:0}.mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#2b7cff,#8e5dff);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 20px rgba(45,104,222,.22);display:grid;place-items:center;color:#fff;font-weight:900;font-size:23px;flex:0 0 auto}.brand h1{margin:0;font-size:28px;letter-spacing:-1px;line-height:1}.brand p{margin:6px 0 0;color:var(--muted);font-size:13px;font-weight:650}.actions{display:flex;align-items:center;gap:8px}.count{height:33px;border-radius:999px;padding:0 13px;display:flex;align-items:center;background:rgba(255,255,255,.6);border:1px solid var(--line);color:#5d687b;font-size:12px;font-weight:800}.circle{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.68);color:#2b3650;display:grid;place-items:center}.circle svg{width:18px;height:18px}.controls{display:grid;grid-template-columns:minmax(240px,1fr) auto;gap:10px;align-items:center;padding:11px 0 8px}.search{height:41px;border-radius:999px;background:rgba(255,255,255,.76);border:1px solid rgba(48,67,99,.13);display:flex;align-items:center;gap:9px;padding:0 15px;color:#737f91;box-shadow:inset 0 1px 0 rgba(255,255,255,.82)}.search svg{width:17px;height:17px}.search input{width:100%;border:0;outline:0;background:transparent;color:#1d273a;font-size:14px}.tabs{display:flex;gap:7px;overflow:auto;padding-bottom:2px}.tab{height:34px;min-width:54px;padding:0 14px;border-radius:999px;border:1px solid rgba(48,67,99,.12);background:rgba(255,255,255,.6);color:#626f82;font-weight:800;font-size:13px;white-space:nowrap}.tab.active{background:linear-gradient(180deg,#2d86ff,#176eed);border-color:transparent;color:white;box-shadow:0 9px 17px rgba(35,118,255,.22)}
+    .biz{border:1px solid rgba(48,67,99,.1);background:rgba(255,255,255,.54);border-radius:18px;padding:10px 11px;margin-bottom:10px}.biz-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.biz-head h2{margin:0;font-size:15px;letter-spacing:-.2px}.biz-head span{font-size:11.5px;color:#7c8797;font-weight:760}.biz-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.biz-card{border:1px solid rgba(48,67,99,.1);background:rgba(255,255,255,.67);border-radius:15px;padding:9px;display:grid;gap:7px;min-width:0}.biz-title{display:flex;align-items:center;gap:8px}.biz-dot{width:28px;height:28px;border-radius:10px;background:linear-gradient(135deg,#ecf4ff,#fff);display:grid;place-items:center;color:#2376ff;font-weight:900;box-shadow:inset 0 1px 0 rgba(255,255,255,.92)}.biz-title b{font-size:13px;display:block}.biz-title small{display:block;font-size:11px;color:#7c8797;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.biz-tools{display:flex;gap:5px;flex-wrap:wrap}.biz-tools button{height:27px;border-radius:999px;border:1px solid rgba(48,67,99,.12);background:#fff;padding:0 9px;color:#334058;font-size:11.5px;font-weight:820}
+    .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 1px 9px}.bar h2{margin:0;font-size:17px;letter-spacing:-.3px}.bar small{color:#8791a1;font-weight:760}.main{display:grid;grid-template-columns:minmax(0,1fr) 258px;gap:14px}.apps{min-height:310px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:var(--gap-y) var(--gap-x);align-items:start}.app{position:relative;border:0;background:transparent;display:grid;place-items:center;text-align:center;padding:0;color:inherit;min-width:0}.app:hover .ico{transform:translateY(-2px) scale(1.02);box-shadow:0 14px 24px rgba(28,45,80,.2),inset 0 1px 0 rgba(255,255,255,.58)}.ico{width:var(--item);height:var(--item);border-radius:21px;display:grid;place-items:center;margin-bottom:7px;color:white;transition:.16s ease;box-shadow:0 11px 21px rgba(28,45,80,.15),inset 0 1px 0 rgba(255,255,255,.54);position:relative;overflow:hidden}.ico:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 28% 18%,rgba(255,255,255,.58),transparent 31%)}.ico svg{position:relative;width:38px;height:38px;filter:drop-shadow(0 3px 5px rgba(10,20,45,.18))}.blue{background:linear-gradient(135deg,#12c8f3,#2f69ff)}.orange{background:linear-gradient(135deg,#ffb15a,#ff4f55)}.purple{background:linear-gradient(135deg,#49a7ff,#7c4fff)}.violet{background:linear-gradient(135deg,#9b65ff,#6455ff)}.green{background:linear-gradient(135deg,#47db8d,#18a96e)}.coral{background:linear-gradient(135deg,#ffb27d,#ff6c65)}.teal{background:linear-gradient(135deg,#54d9d2,#1a9cc6)}.pink{background:linear-gradient(135deg,#ff82d5,#9956ff)}.indigo{background:linear-gradient(135deg,#64a2ff,#4562df)}.sky{background:linear-gradient(135deg,#72d5ff,#5b83ff)}.emerald{background:linear-gradient(135deg,#8bea9f,#26b875)}.gray{background:linear-gradient(135deg,#a9b6c7,#69778e)}.name{font-size:13px;font-weight:820;line-height:1.15;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}.desc{display:none;margin-top:4px;max-width:108px;color:#7c8797;font-size:10.5px;font-weight:650;line-height:1.25;min-height:26px}.app:hover .desc{display:block;position:absolute;top:100%;z-index:5;background:rgba(255,255,255,.94);border:1px solid rgba(48,67,99,.12);border-radius:10px;padding:6px 8px;box-shadow:0 10px 24px rgba(18,31,62,.12);min-height:auto;white-space:normal}.fav{position:absolute;top:-7px;right:4px;width:23px;height:23px;border-radius:50%;border:1px solid rgba(48,67,99,.14);background:rgba(255,255,255,.9);display:grid;place-items:center;color:#b5bfcd;opacity:0;z-index:2}.app:hover .fav,.fav.active{opacity:1}.fav.active{color:#ffb31a}.fav svg{width:13px;height:13px}.side{display:grid;gap:10px;align-content:start}.card{background:rgba(255,255,255,.6);border:1px solid rgba(48,67,99,.11);border-radius:18px;padding:11px}.card h3{margin:0 0 9px;font-size:15px}.card-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.card-title h3{margin:0}.card-title button{border:0;background:transparent;color:#8190a5;font-size:11.5px;font-weight:800;padding:4px 2px}.card-title button:hover{color:#2376ff}.side-item{display:flex;align-items:center;gap:8px;width:100%;border:0;background:transparent;text-align:left;padding:7px 5px;border-radius:13px;color:#24304a}.side-item:hover{background:rgba(255,255,255,.66)}.mini-ico{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#fff;flex:0 0 auto}.mini-ico svg{width:18px;height:18px}.side-item b{display:block;font-size:13px}.side-item span{display:block;font-size:11px;color:#7b8797;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:168px}.empty{display:none;margin:48px auto;text-align:center;color:#6e7a8c}.empty.show{display:block}.empty b{display:block;font-size:18px;margin-bottom:6px;color:#2b3650}.empty button{margin-top:13px;height:36px;border-radius:999px;border:0;background:#2376ff;color:white;padding:0 17px;font-weight:850}.footer{margin-top:11px;padding-top:10px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.quick{display:flex;align-items:center;gap:8px;overflow:auto}.quick-label{font-size:12px;color:#6e7a8c;font-weight:850;white-space:nowrap}.quick button{height:34px;border-radius:999px;border:1px solid rgba(48,67,99,.12);background:rgba(255,255,255,.62);display:flex;align-items:center;gap:7px;padding:0 12px;font-size:12px;font-weight:820;color:#313d55;white-space:nowrap}.hint{font-size:11.5px;color:#7c8797;white-space:nowrap}.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;background:rgba(27,36,55,.9);color:white;border-radius:999px;padding:10px 16px;font-size:13px;font-weight:760;transition:.18s}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.modal-bg{position:fixed;inset:0;z-index:20;background:rgba(8,16,34,.38);display:none;align-items:center;justify-content:center;padding:18px}.modal-bg.show{display:flex}.modal{width:min(560px,100%);border-radius:24px;background:rgba(255,255,255,.96);box-shadow:0 28px 78px rgba(13,25,50,.32);overflow:hidden}.modal-head{padding:17px 19px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.modal h3{margin:0;font-size:19px}.modal-body{padding:18px 19px}.form{display:grid;gap:12px}.field{display:grid;gap:6px}.field label{font-size:12px;font-weight:850;color:#586579}.field input,.field select,.field textarea{border:1px solid rgba(48,67,99,.15);border-radius:13px;background:white;color:#1b2639;outline:0;padding:0 11px}.field input,.field select{height:37px}.field textarea{min-height:76px;padding-top:10px;resize:vertical;font:inherit}.checks{display:flex;gap:14px;flex-wrap:wrap;color:#586579;font-size:12px;font-weight:820}.checks input{vertical-align:-2px}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:14px}.btn{height:38px;border-radius:999px;border:1px solid var(--line);background:white;color:#596679;padding:0 15px;font-weight:830}.btn.primary{border:0;background:#2376ff;color:white}.copybox{margin-top:12px;border:1px dashed rgba(35,118,255,.25);background:rgba(35,118,255,.07);border-radius:14px;padding:11px;color:#2c4e81;font-size:12.5px;line-height:1.65}.process{display:none}.process.show{display:block}.step{display:flex;gap:10px;align-items:flex-start;padding:11px;border:1px solid rgba(48,67,99,.11);background:rgba(255,255,255,.57);border-radius:17px;margin-bottom:9px}.step-no{width:28px;height:28px;border-radius:10px;background:#2376ff;color:white;display:grid;place-items:center;font-weight:900;flex:0 0 auto}.step b{display:block;font-size:14px}.step span{display:block;margin-top:3px;color:#758196;font-size:12px}.step-tools{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}.step-tools button{height:28px;border:1px solid rgba(48,67,99,.13);background:white;border-radius:999px;padding:0 10px;font-weight:800;font-size:12px;color:#34425b}
+    @media(max-width:980px){.app:hover .desc{display:none}.page{align-items:flex-start;padding:14px}.shell{min-height:calc(100vh - 28px)}.inner{padding:18px 18px 12px}.brand h1{font-size:27px}.main{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.grid{grid-template-columns:repeat(4,minmax(78px,1fr));gap:15px 9px}.ico{width:72px;height:72px;border-radius:21px}.ico svg{width:40px;height:40px}.biz-grid{grid-template-columns:1fr}.hint{display:none}}
+    @media(max-width:600px){.page{padding:0}.shell{border-radius:0;min-height:100vh;border:0;box-shadow:none}.inner{padding:15px 13px 10px}.top{align-items:flex-start}.brand{gap:10px}.mark{width:38px;height:38px;border-radius:12px;font-size:20px}.brand h1{font-size:23px}.brand p{font-size:11px;white-space:nowrap;max-width:230px;overflow:hidden;text-overflow:ellipsis}.count{display:none}.circle{width:34px;height:34px}.controls{grid-template-columns:1fr;gap:9px;padding-top:11px}.tabs{order:2}.tab{height:33px;padding:0 12px}.biz{padding:9px;margin-bottom:9px}.biz-head{align-items:flex-start}.biz-head span{display:none}.main{display:block}.side{display:none}.grid{grid-template-columns:repeat(3,minmax(78px,1fr));gap:14px 5px}.ico{width:68px;height:68px;border-radius:20px;margin-bottom:7px}.ico svg{width:37px;height:37px}.name{font-size:12.5px}.footer{margin-top:11px}.quick button{padding:0 10px}.quick-label{display:none}.bar{padding-bottom:9px}.bar h2{font-size:16px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="shell">
+      <div class="inner">
+        <header class="top">
+          <div class="brand"><div class="mark">H</div><div><h1>HNCH 发行工具台</h1><p>游戏发行 / 提审检测 / 素材生产 / 合规文档</p></div></div>
+          <div class="actions"><div class="count">入口 <span id="totalCount">0</span></div><button class="circle" id="addBtn" title="新增本机入口"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg></button><button class="circle" id="helpBtn" title="帮助"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2"/><path d="M9.8 9.6a2.4 2.4 0 1 1 3.8 2c-.9.6-1.6 1.1-1.6 2.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 17.1h.01" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div>
+        </header>
+        <div class="controls"><label class="search"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="2"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search" placeholder="搜索：APK、隐私政策、五图、Icon、素材..." autocomplete="off"></label><nav class="tabs" id="tabs"><button class="tab active" data-filter="common">常用</button><button class="tab" data-filter="all">全部</button><button class="tab" data-filter="materials">素材</button><button class="tab" data-filter="review">提审</button><button class="tab" data-filter="docs">文档</button><button class="tab" data-filter="fav">收藏</button><button class="tab" data-filter="recent">最近</button><button class="tab" data-filter="process">流程</button><button class="tab" data-filter="other">其他</button></nav></div>
+        <section class="biz" id="commonBundles"></section>
+        <div class="bar"><h2 id="sectionName">常用入口</h2><small id="sectionCount">入口：0</small></div>
+        <section id="process" class="process"></section>
+        <div id="mainArea" class="main">
+          <div class="apps"><div class="grid" id="grid"></div><div class="empty" id="empty"><b>没有找到相关工具</b><span>可以换个关键词，或者点击右上角新增本机入口。</span><br><button id="emptyAdd">新增入口</button></div></div>
+          <aside class="side"><section class="card"><h3>推荐入口</h3><div id="recommend"></div></section><section class="card"><div class="card-title"><h3>最近打开</h3><button id="clearRecent">清空</button></div><div id="recentList"></div></section></aside>
+        </div>
+        <footer class="footer"><div class="quick" id="quick"><span class="quick-label">快捷入口</span></div><span class="hint">团队新增工具：修改 tools.json；个人临时入口：右上角 +</span></footer>
+      </div>
+    </section>
+  </main>
+  <div class="toast" id="toast"></div>
+
+  <div class="modal-bg" id="addModal"><div class="modal"><div class="modal-head"><h3>新增本机入口</h3><button class="circle" data-close="addModal"><svg viewBox="0 0 24 24" fill="none"><path d="M7 7l10 10M17 7 7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><div class="modal-body"><form class="form" id="addForm"><div class="field"><label>工具名称</label><input name="name" placeholder="例如：投放日报" required></div><div class="field"><label>工具链接</label><input name="url" placeholder="https://xxx.hnchpower.cn/" required></div><div class="field"><label>分类</label><select name="category"><option value="materials">素材</option><option value="review">提审</option><option value="docs">文档</option><option value="other">其他</option></select></div><div class="field"><label>一句话用途</label><textarea name="desc" placeholder="例如：每日投放消耗与回收查看"></textarea></div><div class="checks"><label><input type="checkbox" name="common" checked> 加入常用入口</label><label><input type="checkbox" name="dock"> 加入底部快捷入口</label></div><div class="modal-actions"><button type="button" class="btn" data-close="addModal">取消</button><button class="btn primary" type="submit">保存到本机</button></div></form></div></div></div>
+  <div class="modal-bg" id="helpModal"><div class="modal"><div class="modal-head"><h3>如何新增团队工具</h3><button class="circle" data-close="helpModal"><svg viewBox="0 0 24 24" fill="none"><path d="M7 7l10 10M17 7 7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><div class="modal-body"><p style="margin:0;color:#5e6b7d;line-height:1.7;font-weight:650">右上角新增只保存在当前浏览器。团队所有人都要看到，需要把工具信息写进 <b>tools.json</b> 后重新部署。</p><div class="copybox">工具名称：<br>网址：<br>所属分类：素材 / 提审 / 文档 / 其他<br>一句话用途：<br>是否加入常用入口：是 / 否<br>是否放到底部快捷入口：是 / 否<br>是否放到推荐入口：是 / 否<br>图标想法：<br>颜色偏好：</div><div class="modal-actions"><button class="btn primary" id="copyTpl">复制模板</button></div></div></div></div>
+
+<script>
+const FALLBACK_TOOLS = [
+  {
+    "id": "privacy",
+    "name": "隐私政策",
+    "desc": "一键生成、发布、PDF 导出",
+    "url": "https://privacy.hnchpower.cn/",
+    "category": "review",
+    "icon": "privacy",
+    "color": "blue",
+    "external": false,
+    "dock": true,
+    "recommend": true,
+    "common": true,
+    "keywords": "隐私 政策 合规 pdf 发布"
+  },
+  {
+    "id": "apk",
+    "name": "APK 检测",
+    "desc": "64位、targetSdk、权限、签名检测",
+    "url": "https://apk.hnchpower.cn/",
+    "category": "review",
+    "icon": "apk",
+    "color": "orange",
+    "external": false,
+    "dock": true,
+    "recommend": true,
+    "common": true,
+    "keywords": "apk 检测 64位 targetSdk 权限 签名"
+  },
+  {
+    "id": "assets",
+    "name": "全渠道素材",
+    "desc": "渠道素材管理、下载与归档",
+    "url": "https://scgl.hnchpower.cn/",
+    "category": "materials",
+    "icon": "assets",
+    "color": "purple",
+    "external": false,
+    "dock": true,
+    "recommend": true,
+    "common": true,
+    "keywords": "全渠道 素材 管理 下载"
+  },
+  {
+    "id": "workbench",
+    "name": "素材工作台",
+    "desc": "换尺寸、裁剪、格式转换入口",
+    "url": "https://qdsc.hnchpower.cn/",
+    "category": "materials",
+    "icon": "workbench",
+    "color": "violet",
+    "external": false,
+    "dock": true,
+    "recommend": true,
+    "common": true,
+    "keywords": "素材 工作台 尺寸 裁剪 格式"
+  },
+  {
+    "id": "store-shot",
+    "name": "商店五图",
+    "desc": "商店五图母版裁剪与尺寸适配",
+    "url": "https://qdsc.hnchpower.cn/?tool=store-screenshot",
+    "category": "materials",
+    "icon": "store",
+    "color": "green",
+    "external": false,
+    "dock": true,
+    "recommend": true,
+    "common": true,
+    "keywords": "商店 五图 母版 裁剪 截图"
+  },
+  {
+    "id": "icon-crop",
+    "name": "Icon 修剪",
+    "desc": "渠道 Icon 裁剪与留白修正",
+    "url": "https://qdsc.hnchpower.cn/?tool=icon-crop",
+    "category": "materials",
+    "icon": "crop",
+    "color": "coral",
+    "external": false,
+    "dock": false,
+    "recommend": false,
+    "common": true,
+    "keywords": "icon 图标 修剪 裁剪"
+  },
+  {
+    "id": "banner-crop",
+    "name": "Banner 裁剪",
+    "desc": "Banner 素材裁剪与尺寸输出",
+    "url": "https://qdsc.hnchpower.cn/?tool=banner-crop",
+    "category": "materials",
+    "icon": "banner",
+    "color": "teal",
+    "external": false,
+    "dock": false,
+    "recommend": false,
+    "common": true,
+    "keywords": "banner 横幅 裁剪"
+  },
+  {
+    "id": "format",
+    "name": "格式转换",
+    "desc": "PNG、JPG、WebP 等格式转换",
+    "url": "https://qdsc.hnchpower.cn/?tool=format-convert",
+    "category": "materials",
+    "icon": "convert",
+    "color": "pink",
+    "external": false,
+    "dock": false,
+    "recommend": false,
+    "common": false,
+    "keywords": "格式 转换 png jpg webp"
+  },
+  {
+    "id": "review-check",
+    "name": "渠道提审检测",
+    "desc": "上架前检测与渠道提审自查",
+    "url": "https://apk.hnchpower.cn/",
+    "category": "review",
+    "icon": "review",
+    "color": "indigo",
+    "external": false,
+    "dock": false,
+    "recommend": false,
+    "common": true,
+    "keywords": "渠道 提审 检测 上架"
+  },
+  {
+    "id": "privacy-doc",
+    "name": "隐私合规文档",
+    "desc": "隐私政策与合规材料整理",
+    "url": "https://privacy.hnchpower.cn/",
+    "category": "review",
+    "icon": "compliance",
+    "color": "sky",
+    "external": false,
+    "dock": false,
+    "recommend": false,
+    "common": true,
+    "keywords": "隐私 合规 文档 材料"
+  },
+  {
+    "id": "dlw",
+    "name": "大灵王版本表",
+    "desc": "大灵王常规版本资料表",
+    "url": "https://www.kdocs.cn/l/cjgKn1uKDACC",
+    "category": "docs",
+    "icon": "version",
+    "color": "emerald",
+    "external": true,
+    "dock": false,
+    "recommend": true,
+    "common": true,
+    "keywords": "大灵王 版本 常规 金山文档"
+  }
+];
+
+const SVG = {
+  privacy:'<path d="M12 3.2 18 5.8v5.5c0 4.4-2.5 7.5-6 9.5-3.5-2-6-5.1-6-9.5V5.8l6-2.6Z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m8.8 12.1 2.1 2.1 4.3-4.7" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>',
+  apk:'<rect x="6" y="3.5" width="12" height="17" rx="2.4" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M9 7.4h6M9 11h3.7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="m10 16 1.4 1.4 3.1-3.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>',
+  assets:'<rect x="4.7" y="6" width="11" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="8.3" y="9" width="11" height="9" rx="2" fill="currentColor" opacity=".35"/><path d="m7 13.8 2-2.3 1.6 1.7 1.2-1.2 2.4 2.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  workbench:'<path d="M5.2 18.8 17.8 6.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15.8 4.2 19.8 8.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M7 5.4v2.2M5.9 6.5h2.2M17 15v2.4M15.8 16.2h2.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  store:'<path d="M5 8.2h14l-1.2-3H6.2L5 8.2Z" fill="currentColor" opacity=".62"/><path d="M6.2 8.5v10h11.6v-10" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.2 16 2.5-3.1 1.8 2 1.3-1.4 2.3 2.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  crop:'<path d="M7 4v13h13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M4 7h13v13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M10 14 18.4 5.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  banner:'<rect x="4.8" y="6.5" width="14.4" height="11" rx="2.1" fill="none" stroke="currentColor" stroke-width="2"/><path d="m7.4 15 3-3.5 2.1 2.5 1.4-1.5 2.8 3.1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15.5" cy="9.6" r="1.1" fill="currentColor"/>',
+  convert:'<path d="M7 8h10.8m0 0-3.1-3M17.8 8l-3.1 3M17 16H6.2m0 0 3.1-3M6.2 16l3.1 3" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"/>',
+  review:'<rect x="6" y="4" width="12" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 8h6M9 11.5h3.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="m10.1 16 1.5 1.5 3.3-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  compliance:'<path d="M7 4.2h7.2L18 8v11.4H7V4.2Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13.8 4.5v4h4" stroke="currentColor" stroke-width="1.8"/><path d="M12.8 12.1 10.6 13v1.7c0 1.5.9 2.5 2.2 3.2 1.3-.7 2.2-1.7 2.2-3.2V13l-2.2-.9Z" fill="currentColor"/>',
+  version:'<path d="M7 4.3h7.5L18 7.8v11.9H7V4.3Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14.4 4.6v3.7h3.3M9.6 12h5.2M9.6 15h4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  custom:'<path d="M5 5h6v6H5V5Zm8 0h6v6h-6V5ZM5 13h6v6H5v-6Zm8 0h6v6h-6v-6Z" fill="none" stroke="currentColor" stroke-width="2"/>'
+};
+
+const CATS={common:'常用入口',all:'全部工具',materials:'素材工具',review:'提审工具',docs:'项目文档',fav:'收藏夹',recent:'最近使用',process:'发行流程',other:'其他工具'};
+const STORE={fav:'hnch-v74-favorites',recent:'hnch-v74-recent',custom:'hnch-v74-custom'};
+const COMMON_GROUPS=[
+  ['提审常用','先做合规，再测包，最后提审',['privacy','apk','review-check']],
+  ['素材常用','素材库、五图、Icon、Banner 一套走完',['assets','store-shot','icon-crop','banner-crop']],
+  ['版本文档','版本表、合规文档、归档入口',['dlw','privacy-doc']]
+];
+let baseTools=[],custom=read(STORE.custom),fav=read(STORE.fav),recent=read(STORE.recent),filter='common',q='';
+function read(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]}}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function all(){return[...baseTools,...custom.map((t,i)=>({id:t.id||`custom-${i}`,name:t.name,desc:t.desc||'自定义工具入口',url:t.url,category:t.category||'other',icon:'custom',color:'gray',external:true,common:!!t.common,dock:!!t.dock,recommend:false,keywords:`${t.name} ${t.desc||''}`}))]}
+function esc(s){return String(s||'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
+function icon(t,small=false){return `<span class="${small?'mini-ico':'ico'} ${t.color||'gray'}"><svg viewBox="0 0 24 24" fill="none">${SVG[t.icon]||SVG.custom}</svg></span>`}
+function match(t){const s=q.trim().toLowerCase();return !s||`${t.name} ${t.desc} ${t.keywords||''}`.toLowerCase().includes(s)}
+function visible(){let list=all();if(filter==='common')list=list.filter(t=>t.common||t.dock);else if(filter==='fav')list=list.filter(t=>fav.includes(t.id));else if(filter==='recent'){const m=new Map(list.map(t=>[t.id,t]));list=recent.map(id=>m.get(id)).filter(Boolean)}else if(filter!=='all'&&filter!=='process')list=list.filter(t=>t.category===filter);return list.filter(match)}
+function render(){const tools=visible(),grid=document.getElementById('grid');document.getElementById('totalCount').textContent=all().length;document.getElementById('sectionName').textContent=CATS[filter]||'工具入口';document.getElementById('sectionCount').textContent=`入口：${filter==='process'?COMMON_GROUPS.length:tools.length}`;document.getElementById('mainArea').style.display=filter==='process'?'none':'grid';document.getElementById('process').classList.toggle('show',filter==='process');renderBundles();if(filter==='process'){renderProcess();return}grid.innerHTML=tools.map(t=>`<button class="app" data-id="${esc(t.id)}" title="${esc(t.desc)}"><span class="fav ${fav.includes(t.id)?'active':''}" data-fav="${esc(t.id)}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg></span>${icon(t)}<span class="name">${esc(t.name)}</span><span class="desc">${esc(t.desc)}</span></button>`).join('');document.getElementById('empty').classList.toggle('show',tools.length===0);renderSide();renderQuick()}
+function renderBundles(){const box=document.getElementById('commonBundles');const map=new Map(all().map(t=>[t.id,t]));box.innerHTML=`<div class="biz-head"><h2>常用入口</h2><span>按游戏发行业务场景整理，高频工具优先</span></div><div class="biz-grid">${COMMON_GROUPS.map((g,i)=>`<div class="biz-card"><div class="biz-title"><div class="biz-dot">${i+1}</div><div><b>${g[0]}</b><small>${g[1]}</small></div></div><div class="biz-tools">${g[2].map(id=>{const t=map.get(id);return t?`<button data-tool="${id}">${esc(t.name)}</button>`:''}).join('')}</div></div>`).join('')}</div>`}
+function renderSide(){const recs=all().filter(t=>t.recommend||t.common).slice(0,5);document.getElementById('recommend').innerHTML=recs.map(t=>`<button class="side-item" data-tool="${esc(t.id)}">${icon(t,true)}<span><b>${esc(t.name)}</b><span>${esc(t.desc)}</span></span></button>`).join('');const m=new Map(all().map(t=>[t.id,t]));const rs=recent.map(id=>m.get(id)).filter(Boolean).slice(0,5);document.getElementById('recentList').innerHTML=rs.length?rs.map(t=>`<button class="side-item" data-tool="${esc(t.id)}">${icon(t,true)}<span><b>${esc(t.name)}</b><span>最近打开</span></span></button>`).join(''):'<div style="color:#7c8797;font-size:12px;padding:8px 6px">暂无记录</div>'}
+function renderQuick(){const qs=all().filter(t=>t.dock||t.common).slice(0,6);document.getElementById('quick').innerHTML='<span class="quick-label">快捷入口</span>'+qs.map(t=>`<button data-tool="${esc(t.id)}">${icon(t,true)}${esc(t.name)}</button>`).join('')}
+function renderProcess(){const box=document.getElementById('process');box.innerHTML=COMMON_GROUPS.map((s,i)=>`<div class="step"><div class="step-no">${i+1}</div><div><b>${s[0]}</b><span>${s[1]}</span><div class="step-tools">${s[2].map(id=>{const t=all().find(x=>x.id===id);return t?`<button data-tool="${id}">${esc(t.name)}</button>`:''}).join('')}</div></div></div>`).join('')}
+function openTool(id){const t=all().find(x=>x.id===id);if(!t)return;recent=[id,...recent.filter(x=>x!==id)].slice(0,20);save(STORE.recent,recent);window.open(t.url,'_blank','noopener');render()}
+function toast(s){const el=document.getElementById('toast');el.textContent=s;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),1700)}
+function setFilter(f){filter=f;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.filter===f));render()}
+function show(id){document.getElementById(id).classList.add('show')}function hide(id){document.getElementById(id).classList.remove('show')}
+document.getElementById('tabs').onclick=e=>{const b=e.target.closest('.tab');if(b)setFilter(b.dataset.filter)};
+document.getElementById('search').oninput=e=>{q=e.target.value;render()};
+document.body.addEventListener('click',e=>{const favBtn=e.target.closest('[data-fav]');if(favBtn){e.stopPropagation();const id=favBtn.dataset.fav;fav=fav.includes(id)?fav.filter(x=>x!==id):[id,...fav];save(STORE.fav,fav);toast(fav.includes(id)?'已加入收藏':'已取消收藏');render();return}const tool=e.target.closest('[data-tool]');if(tool){openTool(tool.dataset.tool);return}const app=e.target.closest('.app');if(app)openTool(app.dataset.id);const close=e.target.closest('[data-close]');if(close)hide(close.dataset.close)});
+document.getElementById('addBtn').onclick=()=>show('addModal');document.getElementById('helpBtn').onclick=()=>show('helpModal');document.getElementById('clearRecent').onclick=()=>{recent=[];save(STORE.recent,recent);render();toast('已清空最近打开')};document.getElementById('emptyAdd').onclick=()=>show('addModal');document.querySelectorAll('.modal-bg').forEach(m=>m.onclick=e=>{if(e.target===m)hide(m.id)});document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal-bg.show').forEach(m=>hide(m.id))});document.getElementById('copyTpl').onclick=async()=>{const text=`工具名称：
+网址：
+所属分类：素材 / 提审 / 文档 / 其他
+一句话用途：
+是否加入常用入口：是 / 否
+是否放到底部快捷入口：是 / 否
+是否放到推荐入口：是 / 否
+图标想法：
+颜色偏好：`;try{await navigator.clipboard.writeText(text);toast('已复制模板')}catch(e){toast('复制失败，请手动复制')}};
+document.getElementById('addForm').onsubmit=e=>{e.preventDefault();const d=new FormData(e.currentTarget);const t={id:`custom-${Date.now()}`,name:String(d.get('name')||'').trim(),url:String(d.get('url')||'').trim(),category:String(d.get('category')||'other'),desc:String(d.get('desc')||'').trim(),common:!!d.get('common'),dock:!!d.get('dock')};if(!t.name||!t.url)return;custom=[t,...custom];save(STORE.custom,custom);hide('addModal');e.currentTarget.reset();setFilter(t.common?'common':t.category);toast('已新增本机入口')};
+async function init(){try{const r=await fetch('tools.json',{cache:'no-store'});if(r.ok)baseTools=await r.json();else baseTools=FALLBACK_TOOLS}catch(e){baseTools=FALLBACK_TOOLS}render()}init();
+</script>
+</body></html>

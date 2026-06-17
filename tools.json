@@ -1,0 +1,13 @@
+[
+  {"id":"privacy","name":"隐私政策","desc":"一键生成、发布、PDF 导出","url":"https://privacy.hnchpower.cn/","category":"review","icon":"privacy","color":"blue","external":false,"dock":true,"recommend":true,"common":true,"keywords":"隐私 政策 合规 pdf 发布"},
+  {"id":"apk","name":"APK 检测","desc":"64位、targetSdk、权限、签名检测","url":"https://apk.hnchpower.cn/","category":"review","icon":"apk","color":"orange","external":false,"dock":true,"recommend":true,"common":true,"keywords":"apk 检测 64位 targetSdk 权限 签名"},
+  {"id":"assets","name":"全渠道素材","desc":"渠道素材管理、下载与归档","url":"https://scgl.hnchpower.cn/","category":"materials","icon":"assets","color":"purple","external":false,"dock":true,"recommend":true,"common":true,"keywords":"全渠道 素材 管理 下载"},
+  {"id":"workbench","name":"素材工作台","desc":"换尺寸、裁剪、格式转换入口","url":"https://qdsc.hnchpower.cn/","category":"materials","icon":"workbench","color":"violet","external":false,"dock":true,"recommend":true,"common":true,"keywords":"素材 工作台 尺寸 裁剪 格式"},
+  {"id":"store-shot","name":"商店五图","desc":"商店五图母版裁剪与尺寸适配","url":"https://qdsc.hnchpower.cn/?tool=store-screenshot","category":"materials","icon":"store","color":"green","external":false,"dock":true,"recommend":true,"common":true,"keywords":"商店 五图 母版 裁剪 截图"},
+  {"id":"icon-crop","name":"Icon 修剪","desc":"渠道 Icon 裁剪与留白修正","url":"https://qdsc.hnchpower.cn/?tool=icon-crop","category":"materials","icon":"crop","color":"coral","external":false,"dock":false,"recommend":false,"common":true,"keywords":"icon 图标 修剪 裁剪"},
+  {"id":"banner-crop","name":"Banner 裁剪","desc":"Banner 素材裁剪与尺寸输出","url":"https://qdsc.hnchpower.cn/?tool=banner-crop","category":"materials","icon":"banner","color":"teal","external":false,"dock":false,"recommend":false,"common":true,"keywords":"banner 横幅 裁剪"},
+  {"id":"format","name":"格式转换","desc":"PNG、JPG、WebP 等格式转换","url":"https://qdsc.hnchpower.cn/?tool=format-convert","category":"materials","icon":"convert","color":"pink","external":false,"dock":false,"recommend":false,"common":false,"keywords":"格式 转换 png jpg webp"},
+  {"id":"review-check","name":"渠道提审检测","desc":"上架前检测与渠道提审自查","url":"https://apk.hnchpower.cn/","category":"review","icon":"review","color":"indigo","external":false,"dock":false,"recommend":false,"common":true,"keywords":"渠道 提审 检测 上架"},
+  {"id":"privacy-doc","name":"隐私合规文档","desc":"隐私政策与合规材料整理","url":"https://privacy.hnchpower.cn/","category":"review","icon":"compliance","color":"sky","external":false,"dock":false,"recommend":false,"common":true,"keywords":"隐私 合规 文档 材料"},
+  {"id":"dlw","name":"大灵王版本表","desc":"大灵王常规版本资料表","url":"https://www.kdocs.cn/l/cjgKn1uKDACC","category":"docs","icon":"version","color":"emerald","external":true,"dock":false,"recommend":true,"common":true,"keywords":"大灵王 版本 常规 金山文档"}
+]
